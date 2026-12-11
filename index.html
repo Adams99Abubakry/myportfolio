@@ -155,7 +155,7 @@ function schedulePortrait(){
   if(motion.matches)return;
   portraitTimer=setInterval(()=>{
     if(!document.hidden&&sceneVisible)advancePortrait();
-  },6500);
+  },3500);
 }
 portrait.onclick=()=>{advancePortrait();schedulePortrait()};
 function syncHeroMotion(){

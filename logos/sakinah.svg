@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sakinah logo">
+  <rect width="64" height="64" rx="16" fill="#15443c"/>
+  <path d="M15 48V32c0-10 7.8-17 17-22 9.2 5 17 12 17 22v16" fill="none" stroke="#eacb8c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 35c4.4-1 8.4.2 12 3.7 3.6-3.5 7.6-4.7 12-3.7v11c-4.4-.7-8.4.4-12 3.7-3.6-3.3-7.6-4.4-12-3.7V35Zm12 3.7v11" fill="none" stroke="#fbf3df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 20c.5 4.1 2.3 5.9 6.4 6.4-4.1.5-5.9 2.3-6.4 6.4-.5-4.1-2.3-5.9-6.4-6.4 4.1-.5 5.9-2.3 6.4-6.4Z" fill="#eacb8c"/>
+</svg>

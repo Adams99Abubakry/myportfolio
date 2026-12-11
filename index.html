@@ -12,21 +12,21 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .pill{border:1px solid var(--line);border-radius:100px;background:var(--surface);padding:10px 17px;display:inline-flex;align-items:center;gap:10px}.primary{background:var(--accent);color:var(--bg);border-color:transparent;font-weight:650}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 70px);display:grid;align-items:center;border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 76% 47%,var(--glow),transparent 61%)}.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(var(--muted) 1px,transparent 1px) 0 0/24px 24px;opacity:.16;mask-image:linear-gradient(90deg,transparent,#000)}
 .wrap{width:min(90%,1180px);margin:auto}.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(30px,7vw,100px);padding:70px 0 84px}.eyebrow{color:var(--accent);font:600 .75rem/1.4 system-ui;letter-spacing:.18em;text-transform:uppercase}.hero h1,h2{font:400 clamp(3.4rem,8.5vw,8rem)/.95 Georgia,serif;letter-spacing:-.065em;margin:17px 0 22px;overflow-wrap:anywhere}.hero h1{font-size:clamp(3.25rem,7vw,6.8rem)}.hero h1 i{font-weight:400;color:var(--accent)}.hero p:not(.eyebrow){color:var(--muted);max-width:42ch}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stage{perspective:1000px;position:relative;max-width:400px;width:100%;justify-self:center}.stage:before,.stage:after{content:"";position:absolute;inset:6% -6%;border:1px solid var(--accent);border-radius:50%;opacity:.25;transform:rotate(-22deg);pointer-events:none}.stage:after{transform:rotate(24deg);inset:13% -11%;opacity:.16}.portrait{width:100%;display:block;position:relative;z-index:1;aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);border-radius:48% 48% 20px 20px / 33% 33% 20px 20px;overflow:hidden;padding:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s ease;box-shadow:0 30px 85px #0006}.portrait img,.photo img{width:100%;height:100%;display:block;object-fit:cover}.portrait img{object-position:50% 20%;filter:saturate(.72);transition:filter .4s}.portrait[aria-pressed=true] img{filter:grayscale(1) contrast(1.3)}.portrait:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,45%) var(--y,25%),#fff4,transparent 50%);mix-blend-mode:screen;pointer-events:none}.portrait span{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#101015e8;color:#fff;padding:7px 13px;border-radius:60px;white-space:nowrap;font-size:.75rem}
-section.content{padding:95px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(2.65rem,6vw,5.3rem)}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}.photo{border:1px solid var(--line);padding:0;background:var(--surface);text-align:left;border-radius:18px;overflow:hidden}.photo img{height:auto;aspect-ratio:5/4;object-position:center 19%;transition:filter .3s}.photo:hover img{filter:brightness(1.17)}.photo span{display:block;padding:13px 17px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.card h3{margin-top:0}.card p,.content p,footer{color:var(--muted)}.card p,.bio{white-space:pre-line}footer .wrap{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:12px}
+.stage{perspective:1000px;position:relative;max-width:400px;width:100%;justify-self:center}.stage:before,.stage:after{content:"";position:absolute;inset:6% -6%;border:1px solid var(--accent);border-radius:50%;opacity:.25;transform:rotate(-22deg);pointer-events:none}.stage:after{transform:rotate(24deg);inset:13% -11%;opacity:.16}.portrait{width:100%;display:block;position:relative;z-index:1;aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);border-radius:48% 48% 20px 20px / 33% 33% 20px 20px;overflow:hidden;padding:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s ease;box-shadow:0 30px 85px #0006}.portrait img,.portrait img{object-position:50% 20%;filter:saturate(.72);transition:filter .4s}.portrait[aria-pressed=true] img{filter:grayscale(1) contrast(1.3)}.portrait:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,45%) var(--y,25%),#fff4,transparent 50%);mix-blend-mode:screen;pointer-events:none}.portrait span{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#101015e8;color:#fff;padding:7px 13px;border-radius:60px;white-space:nowrap;font-size:.75rem}
+section.content{padding:95px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(2.65rem,6vw,5.3rem)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.card h3{margin-top:0}.card p,.content p,footer{color:var(--muted)}.card p,.bio{white-space:pre-line}footer .wrap{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:12px}
 .project-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.project-links a{font-size:.84rem}.project-meta{display:block;margin-bottom:8px;color:var(--accent);font-size:.8rem}.timeline{display:grid;gap:0;margin-top:34px}.timeline article{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:16px}.timeline h3,.timeline p{margin:0}.timeline time{color:var(--accent)}.credentials{margin-top:36px}.credentials h3{margin-bottom:8px}.credentials ul{padding-left:20px;color:var(--muted)}[hidden]{display:none!important}
-dialog{width:min(92%,620px);max-height:90vh;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--text)}dialog::backdrop{background:#08060ad8}dialog h2{font-size:2.5rem;margin:12px 0}dialog img{display:block;max-width:100%;max-height:72vh;margin:12px auto 0;border-radius:8px}label{display:grid;gap:4px;margin:12px 0}input,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px}.hint{color:var(--muted);font-size:.85rem}.close{float:right}.reveal{animation:enter .7s both}@keyframes enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
-@media(max-width:680px){header nav{flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:flex-start;flex-wrap:wrap}.hero .wrap{grid-template-columns:1fr;padding:42px 0 55px}.stage{max-width:300px}.gallery{gap:10px}section.content{padding:58px 0}.photo span{font-size:.82rem}}
+.reveal{animation:enter .7s both}@keyframes enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(max-width:680px){header nav{flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:flex-start;flex-wrap:wrap}.hero .wrap{grid-template-columns:1fr;padding:42px 0 55px}.stage{max-width:300px}section.content{padding:58px 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.portrait{transform:none}}
 </style>
 <link rel="stylesheet" href="design.css">
 </head>
 <body>
-<header><nav aria-label="Main navigation"><a class="brand" href="#home" id="brand">Adams <i>Siddique</i></a><div class="navlinks"><a href="#about" id="about-link">About</a><a href="#work" id="work-link">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#gallery">Gallery</a><a href="#contact" id="contact-link">Contact</a></div><button class="pill" id="theme" type="button">Light mode</button></nav></header>
+<header><nav aria-label="Main navigation"><a class="brand" href="#home" id="brand">Adams <i>Siddique</i></a><div class="navlinks"><a href="#about" id="about-link">About</a><a href="#work" id="work-link">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact" id="contact-link">Contact</a></div><button class="pill" id="theme" type="button">Light mode</button></nav></header>
 <main id="home">
 <section class="hero" aria-labelledby="name"><div class="wrap">
-<div class="reveal"><p class="eyebrow">Full-Stack Software Engineer · Lagos, Nigeria</p><h1 id="name">Adams Abubakr <i>Siddique</i></h1><p id="role">I build web platforms, distributed APIs and mobile apps with C#/.NET, Angular and React Native.</p><div class="actions"><a class="pill primary" href="#work">Explore my work</a><a class="pill" href="resume.pdf">View résumé</a></div></div>
-<div class="stage reveal"><canvas class="orbit" aria-hidden="true"></canvas><div class="frame"><button class="portrait" type="button" aria-pressed="false" aria-label="Toggle monochrome portrait"><img src="photo-000.jpg" alt="Adams Abubakr Siddique in a black suit outdoors"></button></div></div>
+<div class="reveal"><p class="eyebrow">Full-Stack Software Engineer · Lagos, Nigeria</p><h1 id="name">Adams Abubakr <i>Siddique</i></h1><p id="role">I build <span class="role-track" id="role-track">web platforms, distributed APIs and mobile apps</span><br>with C#/.NET, Angular and React Native.</p><button class="motion-control" id="motion-toggle" type="button" aria-pressed="false">Pause animation</button><div class="actions"><a class="pill primary" href="#work">Explore my work</a><a class="pill" href="resume.pdf">View résumé</a></div></div>
+<div class="stage reveal"><canvas class="orbit" aria-hidden="true"></canvas><div class="orbital-plane" aria-hidden="true"></div><div class="frame"><button class="portrait" type="button" aria-pressed="false" aria-label="Toggle monochrome portrait"><img src="photo-000.jpg" alt="Adams Abubakr Siddique in a black suit outdoors"></button></div></div>
 </div></section>
 <section class="content" id="about"><div class="wrap about-layout"><div><h2>About me</h2><p class="bio">I’m a full-stack software engineer based in Lagos, Nigeria. I build web platforms, distributed APIs and cross-platform mobile apps. My work spans HR, fintech, education and IoT.</p><p class="bio">At JOMI HR Consultants, I led delivery of an HR platform serving more than 500 employees. I’ve also built real-time monitoring dashboards, automated software releases, and worked on payment systems.</p></div><dl class="metrics"><div><dt>Employees served by the HR platform</dt><dd>500+</dd></div><div><dt>Lower average API latency</dt><dd>35%</dd></div><div><dt>Sensor events processed per hour</dt><dd>10k+</dd></div></dl></div></section>
 <section class="content" id="work"><div class="wrap"><h2>Recent projects</h2><div class="cards" id="projects"></div></div></section>
@@ -46,25 +46,23 @@ dialog{width:min(92%,620px);max-height:90vh;overflow:auto;padding:24px;border:1p
 <li>AWS Certified Developer – Associate and Microsoft Certified: Azure Developer Associate (AZ-204)</li>
 <li>Executive Diploma in Software Engineering &amp; Cybersecurity (LPMV) and Cisco NetAcad Web Developer</li>
 </ul><a class="pill primary" href="resume.pdf" download>Download résumé</a></div></div></section>
-<section class="content" id="gallery"><div class="wrap"><h2>Gallery</h2><div class="gallery">
-<button class="photo" type="button"><img src="photo-000.jpg" alt="Full-length portrait in a black suit outdoors" loading="lazy"></button>
-<button class="photo" type="button"><img src="photo-001.jpg" alt="Adams Abubakr Siddique speaking onstage in a navy suit" loading="lazy"></button>
-</div></div></section>
 <section class="content" id="contact"><div class="wrap"><h2>Get in touch</h2><div class="actions"><a class="pill primary" id="email" href="mailto:adamsabubakrsiddique@gmail.com">Send an email</a><a class="pill" href="https://github.com/Adams99Abubakry">GitHub</a><a class="pill" href="https://www.linkedin.com/in/adams-abubakry-siddique/">LinkedIn</a></div></div></section>
 </main>
 <footer><div class="wrap"><a href="#home">Back to top ↑</a></div></footer>
-<dialog id="lightbox" aria-label="Gallery photo"><form method="dialog"><button class="pill close">Close</button></form><img alt=""></dialog>
 
 <script>
 const byId = id => document.getElementById(id);
 const read = key => { try {return localStorage.getItem(key)} catch {return null} };
 const save = (key, value) => { try {localStorage.setItem(key,value)} catch {} };
 const featured = [
-  {title:'Challenge Me', area:'Next.js · Vercel', description:'A Next.js project with a registered Vercel production domain.', live:'https://challenge-me-phi.vercel.app', unavailable:true},
+  {title:'ChallengeMe', logo:'challenge.png', area:'Next.js · Community', description:'A creative challenge platform for coding, art and fitness where members can share their work and connect.', live:'https://challenge-me-phi.vercel.app'},
   {title:'SkillBridge', area:'Next.js · Careers', description:'A career platform that combines role-based assessments and verifiable credentials with job and freelance listings.', live:'https://skillbridge-green-xi.vercel.app'},
   {title:'QuadTally', logo:'quad.png', area:'Python / Flask · Campus payments', description:'A campus checkout pilot with vendor QR codes, digital receipts and school oversight. The public pilot uses simulated payments.', live:'https://quadtally.vercel.app', code:'https://github.com/Adams99Abubakry/campuspro'},
   {title:'Tsoie Beauty', logo:'tsoie.png', area:'JavaScript · Commerce', description:'A storefront for a luxury makeup brand, with a separate companion app.', live:'https://www.tsoiebeauty.com', code:'https://github.com/Adams99Abubakry/tsoie-beauty'},
   {title:'Customer Ad Builder & Optimizer', logo:'advert.png', area:'TanStack Start · Marketing', description:'An AI advertising workspace for audience research, copy variations, campaign planning and performance tracking.', live:'https://www.customeradbuilder.com'},
+  {title:'Qusam International Store', logo:'qusam.jpg', area:'Commerce · Online storefront', description:'An online storefront with product browsing, a shopping cart, and checkout with order confirmation.', live:'https://qusam-international-store.vercel.app'},
+  {title:'CBT Pro', logo:'cbt.png', area:'Education · Assessment', description:'A computer-based testing platform for institutions with exam delivery, real-time monitoring and analytics.', live:'https://cbt-pro.vercel.app'},
+  {title:'Nūr al-Islam', logo:'nur.svg', area:'Web · Mobile', description:'A companion for Qur’an reading, prayer times, duas, dhikr, and Ramadan tracking.', live:'https://nural-islam.vercel.app'},
   {title:'Sakinah', logo:'sakinah.svg', area:'Web · Mobile', description:'A daily Muslim companion with location-based preferences and reminders, plus an Android app.', live:'https://al-sakinah.vercel.app'}
 ];
 const projects = featured.map(project=>{
@@ -81,9 +79,6 @@ const projects = featured.map(project=>{
     } else if(project.title==='SkillBridge'){
       visual.classList.add('skill-visual');
       visual.innerHTML='<span class="skill-mark" aria-hidden="true"><b></b><b></b><b></b></span><span>skillbridge<span class="period">.</span></span>';
-    } else {
-      visual.classList.add('challenge-visual');
-      visual.textContent=project.title;
     }
     card.append(visual);
     if(project.area){
@@ -102,7 +97,7 @@ const projects = featured.map(project=>{
     }
     const links=document.createElement('div');
     links.className='project-links';
-    for(const [label,url] of [[project.unavailable?'Deployment (currently unavailable)':'Visit project',project.live],['GitHub',project.code]]){
+    for(const [label,url] of [['Visit project',project.live],['GitHub',project.code]]){
       if(!url) continue;
       const link=document.createElement('a');
       link.className='pill';
@@ -125,9 +120,34 @@ const stage=document.querySelector('.stage'), portrait=document.querySelector('.
 portrait.onclick=()=>portrait.setAttribute('aria-pressed',String(portrait.getAttribute('aria-pressed')!=='true'));
 const frame=document.querySelector('.frame');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let pointerX=0, pointerY=0;
+let pointerX=0, pointerY=0, paused=false;
+const motionToggle=byId('motion-toggle');
+const roleTrack=byId('role-track');
+const roles=['web platforms, distributed APIs and mobile apps','web platforms','distributed APIs','cross-platform mobile apps'];
+let roleIndex=0, roleTimer=0, roleAnimation;
+function syncRole(){
+  clearInterval(roleTimer);
+  roleAnimation?.cancel();
+  motionToggle.hidden=motion.matches;
+  if(motion.matches){roleTrack.textContent=roles[0];return}
+  if(paused)return;
+  roleTimer=setInterval(()=>{
+    if(document.hidden||!sceneVisible)return;
+    roleIndex=(roleIndex+1)%roles.length;
+    roleTrack.textContent=roles[roleIndex];
+    roleAnimation=roleTrack.animate([{opacity:0,transform:'translateY(.6em) rotateX(-55deg)'},{opacity:1,transform:'translateY(0) rotateX(0)'}],{duration:450,easing:'cubic-bezier(.19,1,.22,1)'});
+  },3500);
+}
+motionToggle.onclick=()=>{
+  paused=!paused;
+  motionToggle.setAttribute('aria-pressed',String(paused));
+  motionToggle.textContent=paused?'Resume animation':'Pause animation';
+  document.documentElement.classList.toggle('motion-paused',paused);
+  syncRole();
+  restartScene();
+};
 stage.addEventListener('pointermove',event=>{
-  if(event.pointerType==='touch'||motion.matches)return;
+  if(event.pointerType==='touch'||motion.matches||paused)return;
   const rect=stage.getBoundingClientRect();
   pointerX=(event.clientX-rect.left)/rect.width-.5;
   pointerY=(event.clientY-rect.top)/rect.height-.5;
@@ -158,7 +178,7 @@ function drawScene(time){
   context.setTransform(density,0,0,density,0,0);
   context.clearRect(0,0,width,height);
   context.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent');
-  const angle=(motion.matches?0:time*.00028)+pointerX*.8;
+  const angle=(motion.matches||paused?0:time*.00028)+pointerX*.8;
   const radius=Math.min(width,height)*.43;
   for(const [x,y,z] of points){
     const depth=z*Math.cos(angle)-x*Math.sin(angle);
@@ -170,7 +190,7 @@ function drawScene(time){
     context.arc(width*.5+(left+pointerX*.24)*radius*perspective,height*.5+(top+pointerY*.24)*radius*perspective,(.7+(depth+1)*.64),0,Math.PI*2);
     context.fill();
   }
-  frameId=sceneVisible&&!motion.matches?requestAnimationFrame(drawScene):0;
+  frameId=sceneVisible&&!motion.matches&&!paused?requestAnimationFrame(drawScene):0;
 }
 function restartScene(){
   cancelAnimationFrame(frameId);
@@ -179,21 +199,31 @@ function restartScene(){
 }
 new IntersectionObserver(([entry])=>{sceneVisible=entry.isIntersecting;restartScene()}).observe(stage);
 window.addEventListener('resize',restartScene);
-motion.addEventListener('change',restartScene);
+motion.addEventListener('change',()=>{syncRole();restartScene()});
+syncRole();
 theme.addEventListener('click',restartScene);
 const revealObserver=new IntersectionObserver(entries=>{
   for(const entry of entries){
     if(entry.isIntersecting){entry.target.classList.add('entered');revealObserver.unobserve(entry.target)}
   }
 },{threshold:.12});
-document.querySelectorAll('section.content h2,.card,.timeline article,.photo,.metrics').forEach(element=>{
+if(matchMedia('(pointer:fine)').matches){
+  for(const card of projects){
+    card.addEventListener('pointermove',event=>{
+      if(motion.matches||paused)return;
+      const rect=card.getBoundingClientRect();
+      card.style.setProperty('--tilt-x',((.5-(event.clientY-rect.top)/rect.height)*10)+'deg');
+      card.style.setProperty('--tilt-y',(((event.clientX-rect.left)/rect.width-.5)*12)+'deg');
+    });
+    card.addEventListener('pointerleave',()=>{
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+    });
+  }
+}
+document.querySelectorAll('section.content h2,.card,.timeline,.timeline article,.metrics').forEach(element=>{
   element.classList.add('scroll-in');
   revealObserver.observe(element);
-});
-const lightbox=byId('lightbox');
-document.querySelectorAll('.photo').forEach(button=>button.onclick=()=>{
-  const image=button.querySelector('img'), large=lightbox.querySelector('img');
-  large.src=image.src;large.alt=image.alt;lightbox.showModal();
 });
 </script>
 </body>

@@ -194,11 +194,15 @@ const scenes=['.orbit','.site-dots'].map(selector=>{
   const canvas=document.querySelector(selector);
   return {canvas,context:canvas.getContext('2d')};
 });
-const points=Array.from({length:310},(_,i)=>{
-  const y=1-2*(i+.5)/310;
-  const radius=Math.sqrt(1-y*y), angle=i*Math.PI*(3-Math.sqrt(5));
-  return [Math.cos(angle)*radius,y,Math.sin(angle)*radius];
-});
+function globePoints(count){
+  return Array.from({length:count},(_,i)=>{
+    const y=1-2*(i+.5)/count;
+    const radius=Math.sqrt(1-y*y), angle=i*Math.PI*(3-Math.sqrt(5));
+    return [Math.cos(angle)*radius,y,Math.sin(angle)*radius];
+  });
+}
+const heroPoints=globePoints(310);
+const backgroundPoints=globePoints(760);
 let frameId=0, sceneVisible=true, accent;
 function drawGlobe(scene,time,isBackground){
   const {canvas,context}=scene;
@@ -218,7 +222,7 @@ function drawGlobe(scene,time,isBackground){
   const radius=isBackground?Math.min(width*.68,height*.59):Math.min(width,height)*.43;
   const offsetX=isBackground?width*(.77+Math.sin(scroll*.0011+angle*.7)*.25):width*.5;
   const offsetY=isBackground?height*(.55+Math.cos(scroll*.0015+angle)*.12):height*.5;
-  for(const [x,y,z] of points){
+  for(const [x,y,z] of (isBackground ? backgroundPoints : heroPoints)){
     const depth=z*cosine-x*sine, left=x*cosine+z*sine, top=y*.93-depth*.36;
     const perspective=2.65/(2.65-depth);
     context.globalAlpha=isBackground ? .2+(depth+1)*.24 : .18+(depth+1)*.33;
@@ -226,7 +230,7 @@ function drawGlobe(scene,time,isBackground){
     context.arc(
       offsetX+(left+(isBackground?0:pointerX*.24))*radius*perspective,
       offsetY+(top+(isBackground?0:pointerY*.24))*radius*perspective,
-      (isBackground ? .9 : .7)+(depth+1)*.64,0,Math.PI*2
+      (isBackground ? .8 : .7)+(depth+1)*.54,0,Math.PI*2
     );
     context.fill();
   }

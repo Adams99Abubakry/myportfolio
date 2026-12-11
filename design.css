@@ -122,8 +122,8 @@ h2 {letter-spacing:-.055em}
 }
 
 body {isolation:isolate}
-.site-dots {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.42}
-:root[data-theme=light] .site-dots {opacity:.3}
+.site-dots {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.53}
+:root[data-theme=light] .site-dots {opacity:.36}
 .hero h1 {perspective:650px;transform-origin:center bottom}
 .hero h1 span,.hero h1 i {transition:color .55s ease}
 .hero h1[data-phase="1"] span {color:#8bd8eb}

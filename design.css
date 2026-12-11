@@ -84,7 +84,6 @@ h2 {letter-spacing:-.055em}
 
 .hero #role {min-height:5.2em;margin-bottom:.4rem;perspective:420px}
 .role-track {display:inline-block;color:var(--accent);font-weight:650;transform-origin:50% 85%}
-.motion-control {padding:0;border:0;background:transparent;color:var(--muted);font-size:.78rem;text-decoration:underline;text-underline-offset:4px}
 .hero .actions {margin-top:18px}
 .orbital-plane {
   position:absolute;inset:2% -5%;z-index:-1;pointer-events:none;border-radius:50%;
@@ -117,10 +116,26 @@ h2 {letter-spacing:-.055em}
 .timeline article:nth-child(4).entered {animation-delay:.3s}
 @keyframes draw-timeline {to {transform:scaleY(1)}}
 @keyframes timeline-in {from{opacity:0;translate:-14px 9px}to{opacity:1;translate:0 0}}
-.motion-paused .orbital-plane {animation-play-state:paused}
-.motion-paused .scroll-in.entered {animation:none}
-.motion-paused .project,.motion-paused .frame,.motion-paused .project:hover .project-visual img {transform:none}
 @media(prefers-reduced-motion:reduce){
   .project,.project:hover .project-visual img {transform:none}
   .timeline::after {transform:scaleY(1)}
 }
+
+body {isolation:isolate}
+.site-dots {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.42}
+:root[data-theme=light] .site-dots {opacity:.3}
+.hero h1 {perspective:650px;transform-origin:center bottom}
+.hero h1 span,.hero h1 i {transition:color .55s ease}
+.hero h1[data-phase="1"] span {color:#8bd8eb}
+.hero h1[data-phase="1"] i {color:#d8c4ff}
+.hero h1[data-phase="2"] span {color:#f6c995}
+.hero h1[data-phase="2"] i {color:#f4b9ca}
+:root[data-theme=light] .hero h1[data-phase="1"] span {color:#176177}
+:root[data-theme=light] .hero h1[data-phase="1"] i {color:#67448e}
+:root[data-theme=light] .hero h1[data-phase="2"] span {color:#875119}
+:root[data-theme=light] .hero h1[data-phase="2"] i {color:#963f61}
+.hero #role {min-height:3.9em}
+.portrait img {position:absolute;inset:0;transition:opacity .8s ease,transform .9s ease}
+.portrait img:nth-child(2) {opacity:0;transform:scale(1.05);object-position:center 20%}
+.portrait.onstage img:first-child {opacity:0;transform:scale(1.05)}
+.portrait.onstage img:nth-child(2) {opacity:1;transform:scale(1)}

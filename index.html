@@ -12,7 +12,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .pill{border:1px solid var(--line);border-radius:100px;background:var(--surface);padding:10px 17px;display:inline-flex;align-items:center;gap:10px}.primary{background:var(--accent);color:var(--bg);border-color:transparent;font-weight:650}
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 70px);display:grid;align-items:center;border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 76% 47%,var(--glow),transparent 61%)}.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(var(--muted) 1px,transparent 1px) 0 0/24px 24px;opacity:.16;mask-image:linear-gradient(90deg,transparent,#000)}
 .wrap{width:min(90%,1180px);margin:auto}.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(30px,7vw,100px);padding:70px 0 84px}.eyebrow{color:var(--accent);font:600 .75rem/1.4 system-ui;letter-spacing:.18em;text-transform:uppercase}.hero h1,h2{font:400 clamp(3.4rem,8.5vw,8rem)/.95 Georgia,serif;letter-spacing:-.065em;margin:17px 0 22px;overflow-wrap:anywhere}.hero h1{font-size:clamp(3.25rem,7vw,6.8rem)}.hero h1 i{font-weight:400;color:var(--accent)}.hero p:not(.eyebrow){color:var(--muted);max-width:42ch}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stage{perspective:1000px;position:relative;max-width:400px;width:100%;justify-self:center}.stage:before,.stage:after{content:"";position:absolute;inset:6% -6%;border:1px solid var(--accent);border-radius:50%;opacity:.25;transform:rotate(-22deg);pointer-events:none}.stage:after{transform:rotate(24deg);inset:13% -11%;opacity:.16}.portrait{width:100%;display:block;position:relative;z-index:1;aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);border-radius:48% 48% 20px 20px / 33% 33% 20px 20px;overflow:hidden;padding:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s ease;box-shadow:0 30px 85px #0006}.portrait img,.portrait img{object-position:50% 20%;filter:saturate(.72);transition:filter .4s}.portrait[aria-pressed=true] img{filter:grayscale(1) contrast(1.3)}.portrait:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,45%) var(--y,25%),#fff4,transparent 50%);mix-blend-mode:screen;pointer-events:none}.portrait span{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#101015e8;color:#fff;padding:7px 13px;border-radius:60px;white-space:nowrap;font-size:.75rem}
+.stage{perspective:1000px;position:relative;max-width:400px;width:100%;justify-self:center}.stage:before,.stage:after{content:"";position:absolute;inset:6% -6%;border:1px solid var(--accent);border-radius:50%;opacity:.25;transform:rotate(-22deg);pointer-events:none}.stage:after{transform:rotate(24deg);inset:13% -11%;opacity:.16}.portrait{width:100%;display:block;position:relative;z-index:1;aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);border-radius:48% 48% 20px 20px / 33% 33% 20px 20px;overflow:hidden;padding:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .24s ease;box-shadow:0 30px 85px #0006}.portrait img,.portrait img{object-position:50% 20%;filter:saturate(.72);transition:filter .4s}.portrait:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,45%) var(--y,25%),#fff4,transparent 50%);mix-blend-mode:screen;pointer-events:none}.portrait span{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#101015e8;color:#fff;padding:7px 13px;border-radius:60px;white-space:nowrap;font-size:.75rem}
 section.content{padding:95px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(2.65rem,6vw,5.3rem)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.card h3{margin-top:0}.card p,.content p,footer{color:var(--muted)}.card p,.bio{white-space:pre-line}footer .wrap{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:12px}
 .project-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.project-links a{font-size:.84rem}.project-meta{display:block;margin-bottom:8px;color:var(--accent);font-size:.8rem}.timeline{display:grid;gap:0;margin-top:34px}.timeline article{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:16px}.timeline h3,.timeline p{margin:0}.timeline time{color:var(--accent)}.credentials{margin-top:36px}.credentials h3{margin-bottom:8px}.credentials ul{padding-left:20px;color:var(--muted)}[hidden]{display:none!important}
 .reveal{animation:enter .7s both}@keyframes enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
@@ -22,11 +22,12 @@ section.content{padding:95px 0;border-bottom:1px solid var(--line)}h2{font-size:
 <link rel="stylesheet" href="design.css">
 </head>
 <body>
+<canvas class="site-dots" aria-hidden="true"></canvas>
 <header><nav aria-label="Main navigation"><a class="brand" href="#home" id="brand">Adams <i>Siddique</i></a><div class="navlinks"><a href="#about" id="about-link">About</a><a href="#work" id="work-link">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact" id="contact-link">Contact</a></div><button class="pill" id="theme" type="button">Light mode</button></nav></header>
 <main id="home">
 <section class="hero" aria-labelledby="name"><div class="wrap">
-<div class="reveal"><p class="eyebrow">Full-Stack Software Engineer · Lagos, Nigeria</p><h1 id="name">Adams Abubakr <i>Siddique</i></h1><p id="role">I build <span class="role-track" id="role-track">web platforms, distributed APIs and mobile apps</span><br>with C#/.NET, Angular and React Native.</p><button class="motion-control" id="motion-toggle" type="button" aria-pressed="false">Pause animation</button><div class="actions"><a class="pill primary" href="#work">Explore my work</a><a class="pill" href="resume.pdf">View résumé</a></div></div>
-<div class="stage reveal"><canvas class="orbit" aria-hidden="true"></canvas><div class="orbital-plane" aria-hidden="true"></div><div class="frame"><button class="portrait" type="button" aria-pressed="false" aria-label="Toggle monochrome portrait"><img src="photo-000.jpg" alt="Adams Abubakr Siddique in a black suit outdoors"></button></div></div>
+<div class="reveal"><p class="eyebrow">Full-Stack Software Engineer · Lagos, Nigeria</p><h1 id="name" aria-label="Adams Abubakr Siddique"><span id="given-name" aria-hidden="true">Adams Abubakr</span> <i id="surname" aria-hidden="true">Siddique</i></h1><p id="role">I build <span class="role-track" id="role-track">web platforms, distributed APIs and mobile apps</span><br>with C#/.NET, Angular and React Native.</p><div class="actions"><a class="pill primary" href="#work">Explore my work</a><a class="pill" href="resume.pdf">View résumé</a></div></div>
+<div class="stage reveal"><canvas class="orbit" aria-hidden="true"></canvas><div class="orbital-plane" aria-hidden="true"></div><div class="frame"><button class="portrait" type="button" aria-label="Switch portrait. Showing outdoor portrait."><img src="photo-000.jpg" alt="" width="1086" height="1448"><img src="photo-001.jpg" alt="" width="1024" height="1536"></button></div></div>
 </div></section>
 <section class="content" id="about"><div class="wrap about-layout"><div><h2>About me</h2><p class="bio">I’m a full-stack software engineer based in Lagos, Nigeria. I build web platforms, distributed APIs and cross-platform mobile apps. My work spans HR, fintech, education and IoT.</p><p class="bio">At JOMI HR Consultants, I led delivery of an HR platform serving more than 500 employees. I’ve also built real-time monitoring dashboards, automated software releases, and worked on payment systems.</p></div><dl class="metrics"><div><dt>Employees served by the HR platform</dt><dd>500+</dd></div><div><dt>Lower average API latency</dt><dd>35%</dd></div><div><dt>Sensor events processed per hour</dt><dd>10k+</dd></div></dl></div></section>
 <section class="content" id="work"><div class="wrap"><h2>Recent projects</h2><div class="cards" id="projects"></div></div></section>
@@ -117,20 +118,17 @@ function setTheme(value){
 setTheme(read('portfolio.theme') || 'dark');
 theme.onclick=()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';setTheme(next);save('portfolio.theme',next)};
 const stage=document.querySelector('.stage'), portrait=document.querySelector('.portrait');
-portrait.onclick=()=>portrait.setAttribute('aria-pressed',String(portrait.getAttribute('aria-pressed')!=='true'));
+
 const frame=document.querySelector('.frame');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let pointerX=0, pointerY=0, paused=false;
-const motionToggle=byId('motion-toggle');
+let pointerX=0, pointerY=0;
 const roleTrack=byId('role-track');
 const roles=['web platforms, distributed APIs and mobile apps','web platforms','distributed APIs','cross-platform mobile apps'];
 let roleIndex=0, roleTimer=0, roleAnimation;
 function syncRole(){
   clearInterval(roleTimer);
   roleAnimation?.cancel();
-  motionToggle.hidden=motion.matches;
   if(motion.matches){roleTrack.textContent=roles[0];return}
-  if(paused)return;
   roleTimer=setInterval(()=>{
     if(document.hidden||!sceneVisible)return;
     roleIndex=(roleIndex+1)%roles.length;
@@ -138,16 +136,46 @@ function syncRole(){
     roleAnimation=roleTrack.animate([{opacity:0,transform:'translateY(.6em) rotateX(-55deg)'},{opacity:1,transform:'translateY(0) rotateX(0)'}],{duration:450,easing:'cubic-bezier(.19,1,.22,1)'});
   },3500);
 }
-motionToggle.onclick=()=>{
-  paused=!paused;
-  motionToggle.setAttribute('aria-pressed',String(paused));
-  motionToggle.textContent=paused?'Resume animation':'Pause animation';
-  document.documentElement.classList.toggle('motion-paused',paused);
+const nameHeading=byId('name'), givenName=byId('given-name');
+const nameVariants=['Adams Abubakr','Adams','A. A.'];
+const portraits=['outdoor portrait','onstage portrait'];
+let nameIndex=0, portraitIndex=0, nameTimer=0, portraitTimer=0;
+function showPortrait(index){
+  portraitIndex=index;
+  portrait.classList.toggle('onstage',index===1);
+  portrait.setAttribute('aria-label','Switch portrait. Showing '+portraits[index]+'.');
+}
+function schedulePortrait(){
+  clearInterval(portraitTimer);
+  if(motion.matches)return;
+  portraitTimer=setInterval(()=>{
+    if(!document.hidden&&sceneVisible)showPortrait(1-portraitIndex);
+  },6500);
+}
+portrait.onclick=()=>{showPortrait(1-portraitIndex);schedulePortrait()};
+function syncHeroMotion(){
+  clearInterval(nameTimer);
   syncRole();
-  restartScene();
-};
+  schedulePortrait();
+  if(motion.matches){
+    nameIndex=0;
+    givenName.textContent=nameVariants[0];
+    nameHeading.dataset.phase='0';
+    return;
+  }
+  nameTimer=setInterval(()=>{
+    if(document.hidden||!sceneVisible)return;
+    nameIndex=(nameIndex+1)%nameVariants.length;
+    givenName.textContent=nameVariants[nameIndex];
+    nameHeading.dataset.phase=String(nameIndex);
+    nameHeading.animate([
+      {opacity:.37,transform:'rotateX(-25deg) translateY(.12em)'},
+      {opacity:1,transform:'rotateX(0) translateY(0)'}
+    ],{duration:570,easing:'cubic-bezier(.19,1,.22,1)'});
+  },4700);
+}
 stage.addEventListener('pointermove',event=>{
-  if(event.pointerType==='touch'||motion.matches||paused)return;
+  if(event.pointerType==='touch'||motion.matches)return;
   const rect=stage.getBoundingClientRect();
   pointerX=(event.clientX-rect.left)/rect.width-.5;
   pointerY=(event.clientY-rect.top)/rect.height-.5;
@@ -162,45 +190,62 @@ stage.addEventListener('pointerleave',()=>{
   pointerX=pointerY=0;
   for(const key of ['--rx','--ry','--mx','--my']) frame.style.removeProperty(key);
 });
-const canvas=document.querySelector('.orbit'), context=canvas.getContext('2d');
+const scenes=['.orbit','.site-dots'].map(selector=>{
+  const canvas=document.querySelector(selector);
+  return {canvas,context:canvas.getContext('2d')};
+});
 const points=Array.from({length:310},(_,i)=>{
   const y=1-2*(i+.5)/310;
   const radius=Math.sqrt(1-y*y), angle=i*Math.PI*(3-Math.sqrt(5));
   return [Math.cos(angle)*radius,y,Math.sin(angle)*radius];
 });
-let frameId=0, sceneVisible=true;
-function drawScene(time){
-  const width=canvas.clientWidth, height=canvas.clientHeight, density=Math.min(devicePixelRatio,2);
+let frameId=0, sceneVisible=true, accent;
+function drawGlobe(scene,time,isBackground){
+  const {canvas,context}=scene;
+  if(!context)return;
+  const width=canvas.clientWidth, height=canvas.clientHeight;
+  const density=Math.min(devicePixelRatio,isBackground?1.5:2);
   if(canvas.width!==Math.round(width*density)||canvas.height!==Math.round(height*density)){
     canvas.width=Math.round(width*density);
     canvas.height=Math.round(height*density);
   }
   context.setTransform(density,0,0,density,0,0);
   context.clearRect(0,0,width,height);
-  context.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--accent');
-  const angle=(motion.matches||paused?0:time*.00028)+pointerX*.8;
-  const radius=Math.min(width,height)*.43;
+  context.fillStyle=accent;
+  const scroll=motion.matches?0:window.scrollY;
+  const angle=motion.matches?0:time*(isBackground ? .00013 : .00028)+(isBackground?scroll*.0012:pointerX*.8);
+  const cosine=Math.cos(angle), sine=Math.sin(angle);
+  const radius=isBackground?Math.min(width*.68,height*.59):Math.min(width,height)*.43;
+  const offsetX=isBackground?width*(.77+Math.sin(scroll*.0011+angle*.7)*.25):width*.5;
+  const offsetY=isBackground?height*(.55+Math.cos(scroll*.0015+angle)*.12):height*.5;
   for(const [x,y,z] of points){
-    const depth=z*Math.cos(angle)-x*Math.sin(angle);
-    const left=x*Math.cos(angle)+z*Math.sin(angle);
-    const top=y*.93-depth*.36;
+    const depth=z*cosine-x*sine, left=x*cosine+z*sine, top=y*.93-depth*.36;
     const perspective=2.65/(2.65-depth);
-    context.globalAlpha=.18+(depth+1)*.33;
+    context.globalAlpha=isBackground ? .2+(depth+1)*.24 : .18+(depth+1)*.33;
     context.beginPath();
-    context.arc(width*.5+(left+pointerX*.24)*radius*perspective,height*.5+(top+pointerY*.24)*radius*perspective,(.7+(depth+1)*.64),0,Math.PI*2);
+    context.arc(
+      offsetX+(left+(isBackground?0:pointerX*.24))*radius*perspective,
+      offsetY+(top+(isBackground?0:pointerY*.24))*radius*perspective,
+      (isBackground ? .9 : .7)+(depth+1)*.64,0,Math.PI*2
+    );
     context.fill();
   }
-  frameId=sceneVisible&&!motion.matches&&!paused?requestAnimationFrame(drawScene):0;
+}
+function drawScenes(time){
+  if(sceneVisible)drawGlobe(scenes[0],time,false);
+  drawGlobe(scenes[1],time,true);
+  frameId=!motion.matches&&!document.hidden?requestAnimationFrame(drawScenes):0;
 }
 function restartScene(){
   cancelAnimationFrame(frameId);
-  frameId=0;
-  if(sceneVisible)drawScene(performance.now());
+  accent=getComputedStyle(document.documentElement).getPropertyValue('--accent');
+  drawScenes(performance.now());
 }
 new IntersectionObserver(([entry])=>{sceneVisible=entry.isIntersecting;restartScene()}).observe(stage);
 window.addEventListener('resize',restartScene);
-motion.addEventListener('change',()=>{syncRole();restartScene()});
-syncRole();
+document.addEventListener('visibilitychange',restartScene);
+motion.addEventListener('change',()=>{syncHeroMotion();restartScene()});
+syncHeroMotion();
 theme.addEventListener('click',restartScene);
 const revealObserver=new IntersectionObserver(entries=>{
   for(const entry of entries){
@@ -210,7 +255,7 @@ const revealObserver=new IntersectionObserver(entries=>{
 if(matchMedia('(pointer:fine)').matches){
   for(const card of projects){
     card.addEventListener('pointermove',event=>{
-      if(motion.matches||paused)return;
+      if(motion.matches)return;
       const rect=card.getBoundingClientRect();
       card.style.setProperty('--tilt-x',((.5-(event.clientY-rect.top)/rect.height)*10)+'deg');
       card.style.setProperty('--tilt-y',(((event.clientX-rect.left)/rect.width-.5)*12)+'deg');

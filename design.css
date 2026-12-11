@@ -135,7 +135,6 @@ body {isolation:isolate}
 :root[data-theme=light] .hero h1[data-phase="2"] span {color:#875119}
 :root[data-theme=light] .hero h1[data-phase="2"] i {color:#963f61}
 .hero #role {min-height:3.9em}
-.portrait img {position:absolute;inset:0;transition:opacity .8s ease,transform .9s ease}
-.portrait img:nth-child(2) {opacity:0;transform:scale(1.05);object-position:center 20%}
-.portrait.onstage img:first-child {opacity:0;transform:scale(1.05)}
-.portrait.onstage img:nth-child(2) {opacity:1;transform:scale(1)}
+.portrait img {position:absolute;inset:0;opacity:0;transform:scale(1.05);transition:opacity .8s ease,transform .9s ease}
+.portrait img:nth-child(2) {object-position:center 20%}
+.portrait img.current {opacity:1;transform:scale(1)}

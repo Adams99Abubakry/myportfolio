@@ -27,7 +27,10 @@ section.content{padding:95px 0;border-bottom:1px solid var(--line)}h2{font-size:
 <main id="home">
 <section class="hero" aria-labelledby="name"><div class="wrap">
 <div class="reveal"><p class="eyebrow">Full-Stack Software Engineer · Lagos, Nigeria</p><h1 id="name" aria-label="Adams Abubakr Siddique"><span id="given-name" aria-hidden="true">Adams Abubakr</span> <i id="surname" aria-hidden="true">Siddique</i></h1><p id="role">I build <span class="role-track" id="role-track">web platforms, distributed APIs and mobile apps</span><br>with C#/.NET, Angular and React Native.</p><div class="actions"><a class="pill primary" href="#work">Explore my work</a><a class="pill" href="resume.pdf">View résumé</a></div></div>
-<div class="stage reveal"><canvas class="orbit" aria-hidden="true"></canvas><div class="orbital-plane" aria-hidden="true"></div><div class="frame"><button class="portrait" type="button" aria-label="Switch portrait. Showing outdoor portrait."><img src="photo-000.jpg" alt="" width="1086" height="1448"><img src="photo-001.jpg" alt="" width="1024" height="1536"></button></div></div>
+<div class="stage reveal"><canvas class="orbit" aria-hidden="true"></canvas><div class="orbital-plane" aria-hidden="true"></div><div class="frame"><button class="portrait" type="button" aria-label="Switch portrait. Showing outdoor portrait."><img src="photo-000.jpg" alt="" width="1086" height="1448" class="current" data-description="outdoor portrait">
+<img src="photo-001.jpg" alt="" width="1024" height="1536" data-description="onstage portrait">
+<img src="photo-002.jpg" alt="" width="810" height="1080" data-description="Mount Fuji portrait">
+<img src="photo-003.jpg" alt="" width="720" height="1080" data-description="burgundy-suit portrait"></button></div></div>
 </div></section>
 <section class="content" id="about"><div class="wrap about-layout"><div><h2>About me</h2><p class="bio">I’m a full-stack software engineer based in Lagos, Nigeria. I build web platforms, distributed APIs and cross-platform mobile apps. My work spans HR, fintech, education and IoT.</p><p class="bio">At JOMI HR Consultants, I led delivery of an HR platform serving more than 500 employees. I’ve also built real-time monitoring dashboards, automated software releases, and worked on payment systems.</p></div><dl class="metrics"><div><dt>Employees served by the HR platform</dt><dd>500+</dd></div><div><dt>Lower average API latency</dt><dd>35%</dd></div><div><dt>Sensor events processed per hour</dt><dd>10k+</dd></div></dl></div></section>
 <section class="content" id="work"><div class="wrap"><h2>Recent projects</h2><div class="cards" id="projects"></div></div></section>
@@ -138,21 +141,23 @@ function syncRole(){
 }
 const nameHeading=byId('name'), givenName=byId('given-name');
 const nameVariants=['Adams Abubakr','Adams','A. A.'];
-const portraits=['outdoor portrait','onstage portrait'];
+const portraits=portrait.querySelectorAll('img');
 let nameIndex=0, portraitIndex=0, nameTimer=0, portraitTimer=0;
-function showPortrait(index){
-  portraitIndex=index;
-  portrait.classList.toggle('onstage',index===1);
-  portrait.setAttribute('aria-label','Switch portrait. Showing '+portraits[index]+'.');
+function advancePortrait(){
+  portraits[portraitIndex].classList.remove('current');
+  portraitIndex=(portraitIndex+1)%portraits.length;
+  const active=portraits[portraitIndex];
+  active.classList.add('current');
+  portrait.setAttribute('aria-label','Switch portrait. Showing '+active.dataset.description+'.');
 }
 function schedulePortrait(){
   clearInterval(portraitTimer);
   if(motion.matches)return;
   portraitTimer=setInterval(()=>{
-    if(!document.hidden&&sceneVisible)showPortrait(1-portraitIndex);
+    if(!document.hidden&&sceneVisible)advancePortrait();
   },6500);
 }
-portrait.onclick=()=>{showPortrait(1-portraitIndex);schedulePortrait()};
+portrait.onclick=()=>{advancePortrait();schedulePortrait()};
 function syncHeroMotion(){
   clearInterval(nameTimer);
   syncRole();
